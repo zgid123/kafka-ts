@@ -1,14 +1,11 @@
 import {
-  Partitioners,
-  DEFAULT_CLIENT,
   createKafkaClients,
+  DEFAULT_CLIENT,
+  type IClientProducerProps,
+  type IKafkaProducerProps,
+  Partitioners,
+  type TProducerConvertedOptions,
 } from '@kafka-ts/core';
-
-import type {
-  IKafkaProducerProps,
-  IClientProducerProps,
-  TProducerConvertedOptions,
-} from '@kafka-ts/core/lib/interface';
 
 export async function createProducers(
   options: IKafkaProducerProps | IKafkaProducerProps[],

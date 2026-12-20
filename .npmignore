@@ -1,9 +1,7 @@
 src
-.eslintrc.json
+biome.json
+lefthook.yml
 tsconfig.json
 pnpm-lock.yaml
 pnpm-workspace.yaml
-.husky
-.lintstagedrc
-.prettierrc
 .turbo

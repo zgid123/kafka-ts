@@ -1,14 +1,14 @@
 import type {
   Batch,
-  Offsets,
-  KafkaMessage,
   EachBatchPayload,
   EachMessagePayload,
+  KafkaMessage,
+  Offsets,
   OffsetsByTopicPartition,
 } from 'kafkajs';
 
 interface IBaseContextProps {
-  pause: () => void;
+  pause: EachMessagePayload['pause'];
   heartbeat: () => Promise<void>;
 }
 
@@ -21,7 +21,7 @@ class KafkaContext {
     this.#heartbeat = heartbeat;
   }
 
-  public pause(): void {
+  public pause(): () => void {
     return this.#pause();
   }
 
@@ -66,7 +66,7 @@ export class KafkaBatchMessageContext extends KafkaContext {
   }
 
   public resolveOffset(offset: string): void {
-    return this.#resolveOffset(offset);
+    this.#resolveOffset(offset);
   }
 
   public commitOffsetsIfNecessary(offsets?: Offsets): Promise<void> {

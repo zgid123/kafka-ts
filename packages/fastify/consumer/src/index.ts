@@ -1,17 +1,23 @@
-import fp from 'fastify-plugin';
 import { createConsumers } from '@kafka-ts/consumer-commons';
 import {
-  parseMessage,
-  DEFAULT_CLIENT,
-  KafkaMessageContext,
-  KafkaBatchMessageContext,
   type ConsumerRunConfig,
+  DEFAULT_CLIENT,
+  type IKafkaConsumerProps,
+  KafkaBatchMessageContext,
+  KafkaMessageContext,
+  parseMessage,
+  type TSubscribeOptions,
+  type TSubscribeType,
 } from '@kafka-ts/core';
+import type { FastifyInstance, FastifyPluginAsync } from 'fastify';
+import fp from 'fastify-plugin';
 
-import type { FastifyPluginAsync } from 'fastify';
-import type { IKafkaConsumerProps } from '@kafka-ts/core/lib/interface';
-
-import type { TSubscribeFunc, TGetConsumerFunc } from './interface';
+import type {
+  TGetConsumerFunc,
+  TImplFunc,
+  TSubscribeFunc,
+  TTopicOptionsProps,
+} from './interface';
 
 const kafkaConsumer: FastifyPluginAsync<
   IKafkaConsumerProps | IKafkaConsumerProps[]
@@ -81,7 +87,7 @@ const kafkaConsumer: FastifyPluginAsync<
   };
 
   fastify.decorate('kafkaConsumer', {
-    subscribe,
+    subscribe: subscribe as FastifyInstance['kafkaConsumer']['subscribe'],
     getConsumer,
   });
 
@@ -98,3 +104,21 @@ export default fp(kafkaConsumer, {
   fastify: '>=3',
   name: '@kafka-ts/fastify-consumer',
 });
+
+declare module 'fastify' {
+  export interface FastifyInstance {
+    kafkaConsumer: {
+      getConsumer: TGetConsumerFunc;
+      subscribe: <
+        TData = unknown,
+        TType extends TSubscribeType = 'batch_message',
+        TImpl extends TImplFunc<TData, TType> = TImplFunc<TData, TType>,
+        TOptions extends TSubscribeOptions<TType> = TSubscribeOptions<TType>,
+      >(
+        topicOptions: TTopicOptionsProps<TType>,
+        impl: TImpl,
+        options?: TOptions,
+      ) => Promise<void>;
+    };
+  }
+}

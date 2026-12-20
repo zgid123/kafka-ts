@@ -1,12 +1,12 @@
 import type {
   Consumer,
-  Producer,
-  KafkaConfig,
-  ProducerBatch,
-  TopicMessages,
-  ProducerConfig,
   ConsumerConfig,
   ConsumerRunConfig,
+  KafkaConfig,
+  Producer,
+  ProducerBatch,
+  ProducerConfig,
+  TopicMessages,
 } from 'kafkajs';
 
 interface IBrokerUrlProps {

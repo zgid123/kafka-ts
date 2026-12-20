@@ -1,8 +1,10 @@
 {
-  "extends": "../../../tsconfig.json",
+  "extends": "@alphacifer/tsconfig/esm",
   "compilerOptions": {
-    "baseUrl": "./src",
+    "erasableSyntaxOnly": false,
+    "experimentalDecorators": true,
     "outDir": "./lib",
+    "types": []
   },
   "include": [
     "./src"

@@ -1,21 +1,17 @@
-import { Logger } from '@nestjs/common';
 import { createConsumers } from '@kafka-ts/consumer-commons';
 import {
-  parseMessage,
-  DEFAULT_CLIENT,
-  KafkaMessageContext,
-  KafkaBatchMessageContext,
   type ConsumerRunConfig,
+  DEFAULT_CLIENT,
+  type IClientConsumerProps,
+  type IKafkaConsumerProps,
+  KafkaBatchMessageContext,
+  KafkaMessageContext,
+  parseMessage,
 } from '@kafka-ts/core';
-
-import type {
-  IKafkaConsumerProps,
-  IClientConsumerProps,
-} from '@kafka-ts/core/lib/interface';
-
-import { normalizePattern, omit } from './utils';
+import { Logger } from '@nestjs/common';
 
 import type { ISubscribeParams } from './interface';
+import { normalizePattern, omit } from './utils';
 
 type TCallback = () => void;
 
@@ -23,12 +19,10 @@ interface ICreateServiceReturnProps {
   strategy: KafkaConsumer;
 }
 
-interface IMessageHandlerProps<TData = unknown, TResult = unknown> {
-  (
-    data: TData,
-    ctx?: KafkaBatchMessageContext | KafkaMessageContext,
-  ): Promise<TResult>;
-}
+type TMessageHandlerProps<TData = unknown, TResult = unknown> = (
+  data: TData,
+  ctx?: KafkaBatchMessageContext | KafkaMessageContext,
+) => Promise<TResult>;
 
 type TOptions = IKafkaConsumerProps | IKafkaConsumerProps[];
 
@@ -37,7 +31,7 @@ export class KafkaConsumer {
   #clientConsumers: IClientConsumerProps = {};
   #patterns: ISubscribeParams[] = [];
   #logger = new Logger('KafkaConsumer');
-  #messageHandlers = new Map<string, IMessageHandlerProps>();
+  #messageHandlers = new Map<string, TMessageHandlerProps>();
 
   constructor(props: TOptions) {
     this.#options = props;
@@ -51,9 +45,9 @@ export class KafkaConsumer {
 
   public addHandler(
     pattern: ISubscribeParams & { isKafka: boolean },
-    callback: IMessageHandlerProps,
+    callback: TMessageHandlerProps,
     _isEventHandler = false,
-    _extras: Record<string, any> = {},
+    _extras: Record<string, unknown> = {},
   ) {
     if (typeof pattern === 'object' && pattern.isKafka) {
       pattern = omit(pattern, ['isKafka']) as ISubscribeParams & {

@@ -1,6 +1,4 @@
-import type { Producer, RecordMetadata } from '@kafka-ts/core';
-
-import type { IPublishParams } from '@kafka-ts/core/lib/interface';
+import type { IPublishParams, Producer, RecordMetadata } from '@kafka-ts/core';
 
 export type TGetProducerFunc = (clientId?: string) => Producer;
 

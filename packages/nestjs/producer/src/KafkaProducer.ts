@@ -1,18 +1,14 @@
+import type { IClientProducerProps, IKafkaProducerProps } from '@kafka-ts/core';
 import { createProducers } from '@kafka-ts/producer-commons';
 import {
+  type DynamicModule,
   Inject,
   Module,
-  type DynamicModule,
   type OnApplicationShutdown,
 } from '@nestjs/common';
 
-import type {
-  IKafkaProducerProps,
-  IClientProducerProps,
-} from '@kafka-ts/core/lib/interface';
-
-import { KafkaModel } from './KafkaModel';
 import { KAFKA_PRODUCERS } from './constants';
+import { KafkaModel } from './KafkaModel';
 
 @Module({})
 export class KafkaProducer implements OnApplicationShutdown {
