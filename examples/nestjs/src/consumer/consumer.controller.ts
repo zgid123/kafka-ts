@@ -1,12 +1,12 @@
-import { Controller } from '@nestjs/common';
 import {
   Ctx,
+  type KafkaBatchMessageContext,
+  type KafkaMessageContext,
   Payload,
   Subscribe,
   SubscribeMessage,
-  KafkaMessageContext,
-  KafkaBatchMessageContext,
 } from '@kafka-ts/nestjs-consumer';
+import { Controller } from '@nestjs/common';
 
 @Controller()
 export class ConsumerController {

@@ -1,9 +1,8 @@
 import { Kafka } from 'kafkajs';
 
-import { parseBrokers } from './utils';
 import { DEFAULT_CLIENT } from './constants';
-
 import type { IKafkaProps, TBrokers } from './interface';
+import { parseBrokers } from './utils';
 
 interface IGroupedKafkaClientProps {
   [key: string]: Kafka;

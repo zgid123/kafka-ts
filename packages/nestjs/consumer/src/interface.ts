@@ -1,8 +1,8 @@
-import type { ConsumerSubscribeTopics } from '@kafka-ts/core';
 import type {
-  TSubscribeType,
+  ConsumerSubscribeTopics,
   TSubscribeOptions,
-} from '@kafka-ts/core/lib/interface';
+  TSubscribeType,
+} from '@kafka-ts/core';
 
 export interface ISubscribeParams<
   TType extends TSubscribeType = 'batch_message',

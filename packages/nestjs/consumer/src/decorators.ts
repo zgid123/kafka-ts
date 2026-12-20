@@ -1,6 +1,5 @@
+import type { TSubscribeType } from '@kafka-ts/core';
 import { assignMetadata } from '@nestjs/common';
-
-import type { TSubscribeType } from '@kafka-ts/core/lib/interface';
 
 import type { ISubscribeParams } from './interface';
 

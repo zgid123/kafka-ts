@@ -1,11 +1,9 @@
-import fp from 'fastify-plugin';
-import { DEFAULT_CLIENT } from '@kafka-ts/core';
+import { DEFAULT_CLIENT, type IKafkaProducerProps } from '@kafka-ts/core';
 import { createProducers } from '@kafka-ts/producer-commons';
-
 import type { FastifyPluginAsync } from 'fastify';
-import type { IKafkaProducerProps } from '@kafka-ts/core/lib/interface';
+import fp from 'fastify-plugin';
 
-import type { TPublishFunc, TGetProducerFunc } from './interface';
+import type { TGetProducerFunc, TPublishFunc } from './interface';
 
 const kafkaProducer: FastifyPluginAsync<
   IKafkaProducerProps | IKafkaProducerProps[]
@@ -58,3 +56,12 @@ export default fp(kafkaProducer, {
   fastify: '>=3',
   name: '@kafka-ts/fastify-producer',
 });
+
+declare module 'fastify' {
+  export interface FastifyInstance {
+    kafkaProducer: {
+      publish: TPublishFunc;
+      getProducer: TGetProducerFunc;
+    };
+  }
+}

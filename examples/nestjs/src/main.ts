@@ -1,6 +1,6 @@
-import detect from 'detect-port';
-import { NestFactory } from '@nestjs/core';
 import { KafkaConsumer } from '@kafka-ts/nestjs-consumer';
+import { NestFactory } from '@nestjs/core';
+import detect from 'detect-port';
 
 import { AppModule } from './app.module';
 

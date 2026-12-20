@@ -1,10 +1,10 @@
-import { DEFAULT_CLIENT, createKafkaClients } from '@kafka-ts/core';
-
-import type {
-  IKafkaConsumerProps,
-  IClientConsumerProps,
-  TConsumerConvertedOptions,
-} from '@kafka-ts/core/lib/interface';
+import {
+  createKafkaClients,
+  DEFAULT_CLIENT,
+  type IClientConsumerProps,
+  type IKafkaConsumerProps,
+  type TConsumerConvertedOptions,
+} from '@kafka-ts/core';
 
 export async function createConsumers(
   options: IKafkaConsumerProps | IKafkaConsumerProps[],

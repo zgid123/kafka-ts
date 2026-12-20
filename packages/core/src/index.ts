@@ -1,19 +1,18 @@
 export {
-  Partitioners,
   type Consumer,
-  type Producer,
-  type ProducerBatch,
-  type TopicMessages,
   type ConsumerConfig,
-  type ProducerConfig,
-  type RecordMetadata,
   type ConsumerRunConfig,
   type ConsumerSubscribeTopics,
+  Partitioners,
+  type Producer,
+  type ProducerBatch,
+  type ProducerConfig,
+  type RecordMetadata,
+  type TopicMessages,
 } from 'kafkajs';
 
 export * from './constants';
 export * from './context';
+export type * from './interface';
 export * from './kafka';
 export { parseMessage } from './utils';
-
-export type { IKafkaProps } from './interface';

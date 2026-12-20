@@ -1,14 +1,11 @@
 import type {
   Consumer,
-  KafkaMessageContext,
   ConsumerSubscribeTopics,
   KafkaBatchMessageContext,
-} from '@kafka-ts/core';
-
-import type {
-  TSubscribeType,
+  KafkaMessageContext,
   TSubscribeOptions,
-} from '@kafka-ts/core/lib/interface';
+  TSubscribeType,
+} from '@kafka-ts/core';
 
 export type TGetConsumerFunc = (clientId?: string) => Consumer;
 

@@ -1,3 +1,7 @@
 packages:
   - "packages/**"
   - "examples/**"
+allowBuilds:
+  "@nestjs/core": false
+  esbuild: true
+  lefthook: true

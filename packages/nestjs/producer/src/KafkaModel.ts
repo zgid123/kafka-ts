@@ -1,10 +1,10 @@
+import {
+  DEFAULT_CLIENT,
+  type IClientProducerProps,
+  type IPublishParams,
+  type RecordMetadata,
+} from '@kafka-ts/core';
 import { Inject, Injectable } from '@nestjs/common';
-import { DEFAULT_CLIENT, type RecordMetadata } from '@kafka-ts/core';
-
-import type {
-  IPublishParams,
-  IClientProducerProps,
-} from '@kafka-ts/core/lib/interface';
 
 import { KAFKA_PRODUCERS } from './constants';
 

@@ -1,8 +1,7 @@
-import detect from 'detect-port';
-import KafkaProducer from '@kafka-ts/fastify-producer';
 import KafkaConsumer from '@kafka-ts/fastify-consumer';
-
+import KafkaProducer from '@kafka-ts/fastify-producer';
 import { fastify } from 'config/fastify';
+import detect from 'detect-port';
 
 async function bootstrap(): Promise<typeof fastify> {
   fastify.register(KafkaProducer, {

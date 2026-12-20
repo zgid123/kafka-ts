@@ -1,5 +1,5 @@
-import { Module } from '@nestjs/common';
 import { KafkaProducer } from '@kafka-ts/nestjs-producer';
+import { Module } from '@nestjs/common';
 
 import { ProducerController } from './producer.controller';
 

@@ -1,5 +1,5 @@
+import type { KafkaModel } from '@kafka-ts/nestjs-producer';
 import { Controller, Get } from '@nestjs/common';
-import { KafkaModel } from '@kafka-ts/nestjs-producer';
 
 @Controller('/producer')
 export class ProducerController {
